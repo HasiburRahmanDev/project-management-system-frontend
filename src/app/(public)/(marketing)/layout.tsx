@@ -1,15 +1,14 @@
-import Footer from "@/components/layout/paublic/Footer";
-import Header from "@/components/layout/paublic/Header";
-import { ReactNode } from "react";
+import { SiteFooter } from "@/components/marketing/site-footer";
+import { SiteHeader } from "@/components/marketing/site-header";
 
-const layout = ({ children }: { children: ReactNode }) => {
+export default function MarketingLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="flex-1">{children}</main>
-      <Footer />
+    <div className="flex min-h-svh flex-col">
+      <SiteHeader />
+      <main id="main" className="flex-1">
+        {children}
+      </main>
+      <SiteFooter />
     </div>
   );
-};
-
-export default layout;
+}

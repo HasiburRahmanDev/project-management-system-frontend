@@ -1,7 +1,17 @@
-import React from "react";
+import type { Metadata } from "next";
+import { AuthHeading } from "@/components/auth/auth-heading";
+import { RegisterForm } from "@/components/auth/register-form";
 
-const RegisterPage = () => {
-  return <div>Register Page</div>;
-};
+export const metadata: Metadata = { title: "Create account" };
 
-export default RegisterPage;
+export default function RegisterPage() {
+  return (
+    <>
+      <AuthHeading
+        title="Create your account"
+        description="Start organizing projects with your team in minutes."
+      />
+      <RegisterForm />
+    </>
+  );
+}
